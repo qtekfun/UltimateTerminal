@@ -29,6 +29,7 @@ import com.qtekfun.ultimateterminal.R
  * The rounded grey search field, with a magnifier and a button that clears it. The field is drawn at
  * 36 dp inside a 48 dp touch area.
  */
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the screens' state too.
 @Composable
 fun IosSearchField(
     value: String,

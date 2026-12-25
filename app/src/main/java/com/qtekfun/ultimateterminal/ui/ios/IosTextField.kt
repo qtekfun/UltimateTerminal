@@ -39,6 +39,7 @@ private const val FIELD_WEIGHT = 0.6f
  * reader reads the label and the text as one item. [isError] draws the label in red. A tap anywhere
  * on the row, the label included, focuses the field (D-FIX-5).
  */
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the screens' state too.
 @Composable
 fun IosTextField(
     value: String,
@@ -97,6 +98,7 @@ fun IosTextField(
  * A row of a grouped list for text of several lines (a pasted key, say): the [label] above and the
  * field under it, from the start. It grows to [maxLines] and then scrolls.
  */
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the screens' state too.
 @Composable
 fun IosTextArea(
     value: String,

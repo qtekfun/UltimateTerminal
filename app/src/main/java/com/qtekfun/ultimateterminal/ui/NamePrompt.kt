@@ -124,6 +124,7 @@ internal fun NamePrompt(
 }
 
 /** The single-line field of an alert: grey, rounded, with the tint as caret. */
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the screens' state too.
 @Composable
 private fun NameField(
     value: String,
