@@ -11,6 +11,7 @@ import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     alias(libs.plugins.android.application)
@@ -47,7 +48,9 @@ val releaseKeystore: String? = System.getenv("UT_KEYSTORE_FILE")
 
 android {
     namespace = "com.qtekfun.ultimateterminal"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     // Pinned for reproducible native builds (proot and talloc are compiled from source).
     ndkVersion = "28.2.13676358"
 
@@ -141,6 +144,8 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkReleaseBuilds = true
+        // Dependabot owns version bumps; a new upstream release must not turn CI red.
+        disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
         // Intentional (SPEC §2): the app is distributed on F-Droid/GitHub, never on Google Play.
         disable += setOf("ExpiredTargetSdkVersion", "OldTargetApi")
     }
@@ -191,6 +196,9 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        // Kover 0.9.11 counts the unreachable branch that language 2.5 adds to every exhaustive
+        // `when` as missed (Kotlin/kotlinx-kover#845), and Hilt 2.61 cannot read 2.5 metadata.
+        languageVersion.set(KotlinVersion.KOTLIN_2_4)
         allWarningsAsErrors.set(true)
     }
 }
