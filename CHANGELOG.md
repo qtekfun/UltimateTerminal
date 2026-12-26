@@ -10,6 +10,11 @@ and the project uses [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-26
+
+### Changed
+- New app icon, in the style of the other apps of the suite.
+
 ## [0.1.8] - 2026-12-26
 
 ### Changed
