@@ -5,7 +5,7 @@
 
 # Privacy policy / Política de privacidad
 
-Last updated / Última actualización: 2026-12-26 · Version / Versión: 0.1.8
+Last updated / Última actualización: 2026-12-26 · Version / Versión: 0.1.9
 
 [English](#english) · [Español](#español)
 
