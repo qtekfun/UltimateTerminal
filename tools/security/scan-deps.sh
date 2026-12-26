@@ -24,10 +24,12 @@ import re, sys
 found = set()
 for line in open(sys.argv[1], encoding="utf-8"):
     # "+--- group:name:1.0 -> 1.1 (*)", "group:name -> 1.1", "group:name:{strictly 1.0} -> 1.0 (c)"
-    m = re.match(r"^[| ]*[+\\]--- ([\w.-]+):([\w.-]+)(?::(\S+|\{[^}]*\}))?(?: -> (\S+))?", line)
+    m = re.match(r"^[| ]*[+\\]--- ([\w.-]+):([\w.-]+)(?::(\{[^}]*\}|\S+))?(?: -> (\S+))?", line)
     if not m:
         continue
     version = m[4] or m[3]
+    if version.startswith("{"):  # "{strictly 1.0}", "{prefer 1.0}": nothing changed it
+        version = version.strip("{}").split()[-1]
     if ":" in version:  # replaced by another module
         group, name, version = version.split(":")
     else:
