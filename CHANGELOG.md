@@ -10,6 +10,11 @@ and the project uses [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-26
+
+### Changed
+- The notification icon is now the terminal window of the app icon.
+
 ## [0.1.9] - 2026-12-26
 
 ### Changed
