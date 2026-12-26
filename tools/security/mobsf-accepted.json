@@ -1,0 +1,11 @@
+{
+  "high": {
+    "certificate: Missing Code Signing certificate": "CI scans the release build before it is signed; the release workflow signs it.",
+    "manifest: Activity (com.qtekfun.ultimateterminal.MainActivity) is vulnerable to StrandHogg 2.0": "The app targets API 28, because Android stops later ones from running downloaded programs. Android fixed the flaw itself in its patches of May 2020."
+  },
+  "permission": {
+    "android.permission.POST_NOTIFICATIONS": "Shows the notification that keeps the sessions alive.",
+    "android.permission.READ_EXTERNAL_STORAGE": "Shared storage in the terminal; asked for only when the user turns it on.",
+    "android.permission.WRITE_EXTERNAL_STORAGE": "Shared storage in the terminal; asked for only when the user turns it on."
+  }
+}
