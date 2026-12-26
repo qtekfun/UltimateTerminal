@@ -1,0 +1,1 @@
+The notification icon is now the terminal window of the app icon.
