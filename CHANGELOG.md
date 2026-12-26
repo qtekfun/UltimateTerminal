@@ -10,6 +10,11 @@ and the project uses [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-26
+
+### Changed
+- The icon on the home screen now says Terminal. The app keeps its full name, UltimateTerminal, in the system settings and inside the app.
+
 ## [0.1.7] - 2026-11-12
 
 Copy and paste now use Android's own floating menu, and a selection survives scrolling. Not tried on a
