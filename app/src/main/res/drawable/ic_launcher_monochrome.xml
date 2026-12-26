@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 UltimateTerminal contributors
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<!-- The launcher icon in one colour, for themed icons, which only keep the alpha. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45,30L73,30C76.87,30 80,33.13 80,37L80,57C80,59.79 78.36,62.2 76,63.33L76,45Q76,41.27 73.36,38.64Q70.73,36 67,36L38.07,36C38.56,32.61 41.47,30 45,30Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M35,38L67,38C70.87,38 74,41.13 74,45L74,69C74,72.87 70.87,76 67,76L35,76C31.13,76 28,72.87 28,69L28,45C28,41.13 31.13,38 35,38ZM38.71,47.68Q36.89,45.97 35.18,47.79Q33.47,49.61 35.29,51.32L41.34,57L35.29,62.68Q33.47,64.39 35.18,66.21Q36.89,68.03 38.71,66.32L46.71,58.82Q46.77,58.77 46.82,58.71Q48.53,56.89 46.71,55.18ZM51.7,61.8C50.21,61.8 49,63.01 49,64.5C49,65.99 50.21,67.2 51.7,67.2L61.3,67.2C62.79,67.2 64,65.99 64,64.5C64,63.01 62.79,61.8 61.3,61.8Z" />
+</vector>
