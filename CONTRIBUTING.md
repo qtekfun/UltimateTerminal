@@ -7,8 +7,7 @@
 
 Thanks for helping. This file says how the project is run; [`SPEC.md`](SPEC.md) says what to build,
 [`PLAN.md`](PLAN.md) in what order, and [`DECISIONS.md`](DECISIONS.md) what was decided and why. Read the
-three before changing behaviour, and [`CLAUDE.md`](CLAUDE.md) for the working rules (it also guides the
-AI assistant that does much of the development here).
+three before changing behaviour.
 
 ## Getting the code
 
