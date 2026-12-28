@@ -28,7 +28,7 @@ A terminal for Android designed for **server maintainers** and the spiritual suc
 | License | GPL-3.0-or-later |
 | Languages | English and Spanish; architecture ready for more |
 | Accounts/servers | Everything local. There is no backend and no account of our own |
-| `applicationId` | `com.qtekfun.ultimateterminal` |
+| `applicationId` | `com.alforjadigital.ultimateterminal` |
 
 ## 3. Functional requirements (MVP)
 

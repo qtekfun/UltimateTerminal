@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimateterminal.emulator"
+    namespace = "com.alforjadigital.ultimateterminal.emulator"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }

@@ -47,7 +47,7 @@ fun versionCodeOf(version: String): Int {
 val releaseKeystore: String? = System.getenv("UT_KEYSTORE_FILE")
 
 android {
-    namespace = "com.qtekfun.ultimateterminal"
+    namespace = "com.alforjadigital.ultimateterminal"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -55,7 +55,7 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.qtekfun.ultimateterminal"
+        applicationId = "com.alforjadigital.ultimateterminal"
         minSdk = 26
         // Deliberately 28 (SPEC §2): from targetSdk 29 Android forbids executing binaries from the
         // app's private storage, which proot needs. Do not raise without asking.
@@ -228,12 +228,12 @@ ktlint {
 // created by T06 and T15; until they exist the "critical" rule has nothing to measure and is
 // not enforced.
 val coveredPackages = listOf(
-    "com.qtekfun.ultimateterminal.domain",
-    "com.qtekfun.ultimateterminal.data"
+    "com.alforjadigital.ultimateterminal.domain",
+    "com.alforjadigital.ultimateterminal.data"
 )
 val criticalPackages = listOf(
-    "com.qtekfun.ultimateterminal.data.rootfs.verify",
-    "com.qtekfun.ultimateterminal.data.backup"
+    "com.alforjadigital.ultimateterminal.data.rootfs.verify",
+    "com.alforjadigital.ultimateterminal.data.backup"
 )
 
 /**
@@ -241,7 +241,7 @@ val criticalPackages = listOf(
  * variant: variant filters replace the global ones instead of adding to them.
  */
 fun KoverReportFilter.generatedAndUiCode() {
-    packages("com.qtekfun.ultimateterminal.ui", "dagger.hilt.internal", "hilt_aggregated_deps")
+    packages("com.alforjadigital.ultimateterminal.ui", "dagger.hilt.internal", "hilt_aggregated_deps")
     classes(
         "*.R",
         "*.R$*",

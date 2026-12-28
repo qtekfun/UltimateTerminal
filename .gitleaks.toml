@@ -8,12 +8,12 @@ useDefault = true
 [[allowlists]]
 description = "Public SHA-256 of the signing certificate, which F-Droid pins (not a secret)"
 condition = "AND"
-paths = ['''^fdroid/com\.qtekfun\.[a-z]+\.yml$''']
+paths = ['''^fdroid/com\.alforjadigital\.[a-z]+\.yml$''']
 regexTarget = "line"
 regexes = ['''AllowedAPKSigningKeys''']
 
 [[allowlists]]
 description = "Keys generated for the tests of the key formats; no server accepts them"
 paths = [
-  '''^app/src/test/java/com/qtekfun/ultimateterminal/domain/ssh/(ProtectedKeyFixtures|ProtectedKeyFormatTest|PrivateKeyTextTest|OpenSshKeyFormatTest)\.kt$''',
+  '''^app/src/test/java/com/alforjadigital/ultimateterminal/domain/ssh/(ProtectedKeyFixtures|ProtectedKeyFormatTest|PrivateKeyTextTest|OpenSshKeyFormatTest)\.kt$''',
 ]

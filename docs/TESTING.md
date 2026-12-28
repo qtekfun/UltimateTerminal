@@ -59,7 +59,7 @@ Run one class or one test:
 ```
 ./gradlew connectedDebugAndroidTest \
   -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.qtekfun.ultimateterminal.ProotGuestTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.alforjadigital.ultimateterminal.ProotGuestTest
 ```
 
 ## Test dependencies

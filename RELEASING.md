@@ -25,7 +25,7 @@ Releases are signed with the project's own key, and the builds are reproducible:
 2. Add these secrets to the GitHub repository (Settings → Secrets and variables → Actions):
    - `UT_KEYSTORE_BASE64`: `base64 -w0 ~/keys/ultimateterminal-release.jks`
    - `UT_KEYSTORE_PASSWORD`, `UT_KEY_ALIAS` (`ultimateterminal`), `UT_KEY_PASSWORD`
-3. For F-Droid, take the certificate fingerprint and put it in `AllowedAPKSigningKeys` of `fdroid/com.qtekfun.ultimateterminal.yml` (it holds a placeholder until then):
+3. For F-Droid, take the certificate fingerprint and put it in `AllowedAPKSigningKeys` of `fdroid/com.alforjadigital.ultimateterminal.yml` (it holds a placeholder until then):
    ```sh
    keytool -list -v -keystore ~/keys/ultimateterminal-release.jks -alias ultimateterminal | grep SHA256
    ```
@@ -59,7 +59,7 @@ Check it before the first release (and after touching the native build): build `
 
 ## F-Droid
 
-`fdroid/com.qtekfun.ultimateterminal.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.qtekfun.ultimateterminal.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21 like CI, **with `submodules: true`** (proot is built from the submodule) and the pinned NDK, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours.
+`fdroid/com.alforjadigital.ultimateterminal.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.alforjadigital.ultimateterminal.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21 like CI, **with `submodules: true`** (proot is built from the submodule) and the pinned NDK, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours.
 
 Before the first submission:
 
