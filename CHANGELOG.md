@@ -10,6 +10,11 @@ and the project uses [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-29
+
+### Changed
+- New package name: `com.alforjadigital.ultimateterminal`. Android sees a new app: it installs next to the old one and does not take its data.
+
 ## [0.1.10] - 2026-12-26
 
 ### Changed
