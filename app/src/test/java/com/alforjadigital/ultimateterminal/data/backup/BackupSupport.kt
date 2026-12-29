@@ -21,6 +21,7 @@ import com.alforjadigital.ultimateterminal.domain.model.Distro
 import com.alforjadigital.ultimateterminal.domain.model.DistroState
 import com.alforjadigital.ultimateterminal.domain.model.DistroType
 import com.alforjadigital.ultimateterminal.domain.model.NewDistro
+import com.alforjadigital.ultimateterminal.domain.repository.FileSystemRepository
 import com.alforjadigital.ultimateterminal.fakes.FakeSshKeyStore
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -78,13 +79,13 @@ class Device(root: File) : AutoCloseable {
 
     fun exporter(
         repos: BackupRepositories = repositories,
-        files: com.alforjadigital.ultimateterminal.domain.repository.FileSystemRepository = fileSystem,
+        files: FileSystemRepository = fileSystem,
         iterations: Int = FAST_ITERATIONS
     ) = BackupExporter(repos, files, "0.1.0-test", Dispatchers.IO, environment(iterations))
 
     fun restorer(
         repos: BackupRepositories = repositories,
-        files: com.alforjadigital.ultimateterminal.domain.repository.FileSystemRepository = fileSystem
+        files: FileSystemRepository = fileSystem
     ) = BackupRestorer(repos, files, extractor, Dispatchers.IO) { "r${tokens++}" }
 
     /** Registers a ready distro whose files [fill] puts in its directory. */
@@ -168,19 +169,20 @@ private class LimitedOutputStream(private var left: Int) : OutputStream() {
 
 /** A file system that can be told to run out of space or to refuse some operations. */
 class FlakyFileSystem(
-    private val inner: com.alforjadigital.ultimateterminal.domain.repository.FileSystemRepository,
+    private val inner: FileSystemRepository,
     private val freeSpace: Long? = null,
     private val failCreate: Boolean = false,
     private val failMove: Boolean = false
-) : com.alforjadigital.ultimateterminal.domain.repository.FileSystemRepository by inner {
+) : FileSystemRepository by inner {
     override suspend fun freeSpaceBytes(): Long = freeSpace ?: inner.freeSpaceBytes()
 
-    override suspend fun createDirectories(path: com.alforjadigital.ultimateterminal.domain.model.FsPath) =
-        if (failCreate) {
-            Outcome.Failure(com.alforjadigital.ultimateterminal.domain.DomainError.Io("read-only"))
-        } else {
-            inner.createDirectories(path)
-        }
+    override suspend fun createDirectories(
+        path: com.alforjadigital.ultimateterminal.domain.model.FsPath
+    ) = if (failCreate) {
+        Outcome.Failure(com.alforjadigital.ultimateterminal.domain.DomainError.Io("read-only"))
+    } else {
+        inner.createDirectories(path)
+    }
 
     override suspend fun move(
         from: com.alforjadigital.ultimateterminal.domain.model.FsPath,
@@ -210,8 +212,9 @@ class FlakyDistros(
 }
 
 /** A key store that lists keys it cannot read. */
-class UnreadableKeys(private val inner: com.alforjadigital.ultimateterminal.domain.ssh.SshKeyStore) :
-    com.alforjadigital.ultimateterminal.domain.ssh.SshKeyStore by inner {
+class UnreadableKeys(
+    private val inner: com.alforjadigital.ultimateterminal.domain.ssh.SshKeyStore
+) : com.alforjadigital.ultimateterminal.domain.ssh.SshKeyStore by inner {
     override suspend fun privateKey(alias: String) =
         com.alforjadigital.ultimateterminal.domain.ssh.SshResult.Failure(
             com.alforjadigital.ultimateterminal.domain.ssh.SshError.KeyNotFound

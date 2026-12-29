@@ -241,7 +241,11 @@ val criticalPackages = listOf(
  * variant: variant filters replace the global ones instead of adding to them.
  */
 fun KoverReportFilter.generatedAndUiCode() {
-    packages("com.alforjadigital.ultimateterminal.ui", "dagger.hilt.internal", "hilt_aggregated_deps")
+    packages(
+        "com.alforjadigital.ultimateterminal.ui",
+        "dagger.hilt.internal",
+        "hilt_aggregated_deps"
+    )
     classes(
         "*.R",
         "*.R$*",
