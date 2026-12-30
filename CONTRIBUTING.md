@@ -14,7 +14,7 @@ three before changing behaviour.
 proot is built from a git submodule, so clone with it, or fetch it afterwards:
 
 ```
-git clone --recurse-submodules https://github.com/qtekfun/UltimateTerminal.git
+git clone --recurse-submodules <address of this repository>
 git submodule update --init      # if you cloned without --recurse-submodules
 ```
 
@@ -53,7 +53,7 @@ This is an F-Droid app and a GPL-3.0-or-later project. These rules are not negot
   fails if one shows up (`checkForbiddenDependencies`), and so it does for a dependency whose license is
   not on the allowed list (`licensee`).
 - Check the license of a new dependency before adding it: it must be compatible with the GPL-3.0, and you
-  should ask first. Do not change dependency versions by hand: Dependabot does it.
+  should ask first. Do not change dependency versions by hand: Renovate does it.
 - No precompiled third-party binaries in the repository or the APK. proot is built from its submodule,
   and Linux root filesystems are downloaded from official mirrors and verified, never bundled.
 - Every source file has the SPDX header. Every string the user sees goes in `strings.xml` (`values/` and
@@ -121,8 +121,8 @@ file that is not listed. After adding a dependency (once its license is checked 
 
 Review the diff: it should only add the components you introduced, with nothing removed or reformatted.
 If you see unrelated additions, run it with a clean `GRADLE_USER_HOME`, as was done for the test
-dependencies, so only what the build needs is recorded. Dependabot pull requests get their checksums
-refreshed by the `Dependabot verification` workflow.
+dependencies, so only what the build needs is recorded. Renovate pull requests get their checksums
+refreshed by the `checksums` workflow.
 
 ## Decisions
 
@@ -142,4 +142,4 @@ If the spec is ambiguous or something is missing, ask rather than guess.
 ## Reporting a security problem
 
 Please do not open a public issue for a vulnerability. Contact the maintainer privately, through the
-contact details on their GitHub profile, and give them time to fix it before anything is published.
+address at <https://alforjadigital.com>, and give them time to fix it before anything is published.

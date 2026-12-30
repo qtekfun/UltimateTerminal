@@ -74,13 +74,13 @@ included only in an encrypted backup, because the Keystore key that protects the
 To run the programs of a Linux distribution from its own private storage, the app declares `targetSdk 28`
 (Android 9). On Android 10 and later, an app that targets API 29 or newer is forbidden from executing
 files in its storage, which proot needs. Google Play no longer accepts apps that old, so UltimateTerminal is distributed
-on F-Droid and GitHub Releases. It does not change what data the app can reach.
+on F-Droid and as a signed APK. It does not change what data the app can reach.
 
 ### Children, changes and contact
 
 The app is not directed at children and collects nothing from anyone. If this policy changes, the new
 version is published in this repository with a new date. Questions or problems:
-<https://github.com/qtekfun/UltimateTerminal/issues>.
+<https://alforjadigital.com>.
 
 ---
 
@@ -146,10 +146,10 @@ SSH solo van en una copia cifrada, porque la clave del Keystore que las protege 
 Para ejecutar los programas de una distribución Linux desde su propio almacenamiento privado, la app declara
 `targetSdk 28` (Android 9). En Android 10 y posteriores, una app que apunta a la API 29 o más reciente tiene prohibido
 ejecutar archivos de su almacenamiento, y proot lo necesita. Google Play ya no acepta apps tan antiguas, por lo que
-UltimateTerminal se distribuye en F-Droid y en GitHub Releases. Esto no cambia a qué datos puede acceder la app.
+UltimateTerminal se distribuye en F-Droid y como APK firmado. Esto no cambia a qué datos puede acceder la app.
 
 ### Menores, cambios y contacto
 
 La app no está dirigida a menores y no recoge nada de nadie. Si esta política cambia, la nueva versión se
 publica en este repositorio con una fecha nueva. Preguntas o problemas:
-<https://github.com/qtekfun/UltimateTerminal/issues>.
+<https://alforjadigital.com>.
