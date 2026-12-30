@@ -4,7 +4,7 @@
   SPDX-License-Identifier: GPL-3.0-or-later
 
   The component catalog of the iOS-style design (T22a): debug builds only, no launcher icon.
-  Open it with: adb shell am start -n com.qtekfun.ultimateterminal/.ui.ios.IosCatalogActivity
+  Open it with: adb shell am start -n com.alforjadigital.ultimateterminal/.ui.ios.IosCatalogActivity
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

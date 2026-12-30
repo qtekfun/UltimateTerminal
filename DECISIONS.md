@@ -605,7 +605,7 @@ the notices (`SessionPromptsTest`) and the service manifest (`ManifestServiceTes
 - **NOT checked:** that two different machines produce a bit-for-bit identical APK (`diffoscope`).
   It remains as a step before the first submission to F-Droid (`RELEASING.md`).
 
-### D-T19-3 · 2026-10-04 · `fdroid/com.qtekfun.ultimateterminal.yml` with example values
+### D-T19-3 · 2026-10-04 · `fdroid/com.alforjadigital.ultimateterminal.yml` with example values
 - **Decision:** version `0.1.0`, `submodules: true`, NDK `28.2.13676358` and `AllowedAPKSigningKeys` with a
   placeholder `REPLACE_WITH_THE_SHA256_OF_THE_RELEASE_CERTIFICATE`. Only final versions are
   offered (`UpdateCheckMode: Tags ^v…$`, no `-rc`).
@@ -1279,7 +1279,7 @@ corruption and the hostile cases; if the format changes this check must be repea
 - **Impact:** there is no `java.io.File` in `domain` or `ui`. `DistroInstaller.UNPACKED_NAME` (`rootfs`) was made public so as not to duplicate the constant (a minimal change in T07's code).
 
 ### D-T13-6 · 2026-10-04 · The Android code goes in `platform`, outside coverage
-- **Decision:** `AndroidSharedStorageAccess` (permission, path, `File.isDirectory`) is in `com.qtekfun.ultimateterminal.platform`, with no logic of its own. Kover only measures `domain` and `data`, so it does not count; the logic that decides is all in `domain.storage` with tests.
+- **Decision:** `AndroidSharedStorageAccess` (permission, path, `File.isDirectory`) is in `com.alforjadigital.ultimateterminal.platform`, with no logic of its own. Kover only measures `domain` and `data`, so it does not count; the logic that decides is all in `domain.storage` with tests.
 - **Reason:** it cannot be run on the host JVM and a test that simulates it would only prove the simulation.
 - **Note:** `Environment.getExternalStorageDirectory()` is deprecated (API 29) and is used with `@Suppress("DEPRECATION")` because giving a path to a native process is exactly what `targetSdk` 28 allows.
 
@@ -1714,7 +1714,7 @@ The user tried the app on a Pixel 8 and asked for three things. It is noted here
 - **Decision:** `IosAlert` (270 dp, two actions side by side) and `IosActionSheet` (stuck to the bottom, cancel on a separate card) are `Dialog`s. Each action closes the dialog after running; all measure at least 48 dp.
 
 ### D-T22a-7 · 2026-10-04 · What the catalog shows and where it lives
-- **Decision:** `IosCatalog` and its activity are in the `debug` *source set* (with their strings in English and Spanish), so they do not enter the production APK. It is opened with `adb shell am start -n com.qtekfun.ultimateterminal/.ui.ios.IosCatalogActivity`. A segmented control switches between light, dark and OLED, and a row goes through the schemes.
+- **Decision:** `IosCatalog` and its activity are in the `debug` *source set* (with their strings in English and Spanish), so they do not enter the production APK. It is opened with `adb shell am start -n com.alforjadigital.ultimateterminal/.ui.ios.IosCatalogActivity`. A segmented control switches between light, dark and OLED, and a row goes through the schemes.
 
 ### D-T22a-8 · 2026-10-04 · What Lint and detekt forced to change (without relaxing anything)
 - `Modifier.offset` with state values must use the lambda overload (the switch and the segmented control).
@@ -1764,7 +1764,7 @@ is claimed about what is verified on a device comes from what the orchestrator n
 - **Pending (orchestrator, on a device):** taking them, above all one on a tablet, which is the case for which
   the project exists.
 
-### D-T20-4 · 2026-10-04 · Recipe `fdroid/com.qtekfun.ultimateterminal.yml`: what fits and what does not
+### D-T20-4 · 2026-10-04 · Recipe `fdroid/com.alforjadigital.ultimateterminal.yml`: what fits and what does not
 
 - **Consistent with the repo:** `submodules: true` (proot comes from the submodule), `ndk: 28.2.13676358` (same as
   `app`'s and `terminal-emulator`'s `ndkVersion`), `subdir: app`, JDK 21, `UpdateCheckMode: Tags` with only
@@ -2677,7 +2677,7 @@ Text only, without touching code or devices. Everything that claims to be verifi
 - System settings that were touched (fixed rotation, screen on) restored.
 
 ### D-T20-8 · 2026-10-05 · `fdroid lint` passes
-- With `fdroidserver` 2.4.5 (isolated environment, development tool only) and `fdroiddata`'s categories configuration, `fdroid lint com.qtekfun.ultimateterminal` ends without warnings after removing the trailing spaces of the `Binaries:` line and applying the canonical order of `fdroid rewritemeta` (sorted categories). The signing fingerprint is already in `AllowedAPKSigningKeys` (D-REL-2).
+- With `fdroidserver` 2.4.5 (isolated environment, development tool only) and `fdroiddata`'s categories configuration, `fdroid lint com.alforjadigital.ultimateterminal` ends without warnings after removing the trailing spaces of the `Binaries:` line and applying the canonical order of `fdroid rewritemeta` (sorted categories). The signing fingerprint is already in `AllowedAPKSigningKeys` (D-REL-2).
 - **Pending to send it to fdroiddata:** that the recipe points to the first final version (`0.1.0`; F-Droid does not offer the `-rc.N`) and checking that CMake 3.31.6 and the pinned NDK are available on its build server (D-T20-1..6).
 
 ### Eleventh round (Huawei MRO-W09 tablet, 2026-10-05): system split screen
@@ -2691,7 +2691,7 @@ Text only, without touching code or devices. Everything that claims to be verifi
 - **Pending:** moving the divider and checking that the PTY follows (the user has to move it; dragging through `input` was ruled out).
 
 ### D-REL-4 · 2026-10-05 · First final version: 0.1.0
-- At the user's request ("pues venga, dale") the final `0.1.0` (versionCode 10099) is cut after the three pre-releases: `appVersion=0.1.0`, notes in the changelog's `## [0.1.0]` (summary and known limitations), fastlane changelogs `10099.txt` (en/es). The F-Droid recipe (`fdroid/com.qtekfun.ultimateterminal.yml`) already pointed to `0.1.0`/10099 with the signing fingerprint and passes `fdroid lint` (D-T20-8): the next step is sending it to fdroiddata, which is a public action and is decided by the user.
+- At the user's request ("pues venga, dale") the final `0.1.0` (versionCode 10099) is cut after the three pre-releases: `appVersion=0.1.0`, notes in the changelog's `## [0.1.0]` (summary and known limitations), fastlane changelogs `10099.txt` (en/es). The F-Droid recipe (`fdroid/com.alforjadigital.ultimateterminal.yml`) already pointed to `0.1.0`/10099 with the signing fingerprint and passes `fdroid lint` (D-T20-8): the next step is sending it to fdroiddata, which is a public action and is decided by the user.
 
 ### D-T26-1 · 2026-10-05 · Dynamic side bar: two states and a setting (RF-16)
 - A user request for 0.1.1: that the side bar in landscape shrinks when tapping on the terminal. States: **expanded** (192 dp, as before) and **collapsed** (a 56 dp strip = 48 dp touch + 4 dp padding on each side). It only changes in the side bar (window width >= 600 dp); the top bar is not touched, so the Pixel 8 in portrait stays the same (in landscape it measures more than 600 dp and does use the dynamic side bar).

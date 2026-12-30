@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimateterminal.emulator"
+    namespace = "com.alforjadigital.ultimateterminal.emulator"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -24,8 +24,12 @@ android {
             cmake {
                 // The file-prefix-map keeps the checkout path out of the binary (reproducible builds).
                 cFlags += setOf(
-                    "-std=c11", "-Wall", "-Wextra", "-Os", "-fno-stack-protector",
-                    "-ffile-prefix-map=${rootDir}=."
+                    "-std=c11",
+                    "-Wall",
+                    "-Wextra",
+                    "-Os",
+                    "-fno-stack-protector",
+                    "-ffile-prefix-map=$rootDir=."
                 )
             }
         }

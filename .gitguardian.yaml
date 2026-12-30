@@ -9,4 +9,4 @@
 version: 2
 secret:
   ignored_paths:
-    - "app/src/test/java/com/qtekfun/ultimateterminal/data/backup/**"
+    - "app/src/test/java/com/alforjadigital/ultimateterminal/data/backup/**"

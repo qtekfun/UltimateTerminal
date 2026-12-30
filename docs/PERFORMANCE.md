@@ -39,22 +39,22 @@ range, with device, Android version, build (`git rev-parse --short HEAD`) and di
 2. For each run, from the computer:
 
    ```sh
-   adb shell am force-stop com.qtekfun.ultimateterminal
+   adb shell am force-stop com.alforjadigital.ultimateterminal
    adb shell 'echo $(date +%s%3N)'                       # T0, device clock, in ms
-   adb shell am start -W -n com.qtekfun.ultimateterminal/.MainActivity
+   adb shell am start -W -n com.alforjadigital.ultimateterminal/.MainActivity
    sleep 5
-   adb shell run-as com.qtekfun.ultimateterminal \
+   adb shell run-as com.alforjadigital.ultimateterminal \
      cat files/distros/<id>/rootfs/root/.prompt_times | tail -1   # T1: the prompt
    ```
 
    Both times come from the device clock, so they can be subtracted. The distribution folder is
    `files/distros/<id>/` (see `DistroPaths`; `<id>` is the one folder in `files/distros/`); the
    `rootfs/` subfolder is the unpacked image (`UNPACKED_NAME`). If the layout changed, find it with
-   `adb shell run-as com.qtekfun.ultimateterminal find files/distros -name .prompt_times`.
+   `adb shell run-as com.alforjadigital.ultimateterminal find files/distros -name .prompt_times`.
 3. **Cold start to prompt = T1 - T0** (target: below 1500 ms). `am start -W` also prints
    `TotalTime`, the time to the first frame of the activity: record it as the "to first frame" number
    and the difference T1 - T0 - TotalTime as the cost of starting the shell.
-4. Truncate the file between series: `adb shell run-as com.qtekfun.ultimateterminal sh -c ': > files/distros/<id>/rootfs/root/.prompt_times'`.
+4. Truncate the file between series: `adb shell run-as com.alforjadigital.ultimateterminal sh -c ': > files/distros/<id>/rootfs/root/.prompt_times'`.
 
 A **warm** start (app in the background, `am start` again without `force-stop`) is worth one extra
 line in the report: it should be well under the cold one.
@@ -71,8 +71,8 @@ time seq 1 200000
 which blocks when the terminal cannot keep up, so it is a fair measure of the whole path (pty, reader,
 emulator, redraw). Also record:
 
-- **Smoothness while it runs:** `adb shell dumpsys gfxinfo com.qtekfun.ultimateterminal reset`
-  before, and `adb shell dumpsys gfxinfo com.qtekfun.ultimateterminal` right after: report
+- **Smoothness while it runs:** `adb shell dumpsys gfxinfo com.alforjadigital.ultimateterminal reset`
+  before, and `adb shell dumpsys gfxinfo com.alforjadigital.ultimateterminal` right after: report
   *Total frames rendered*, *Janky frames* (and percent) and the 90th and 99th percentile frame times.
   The target is a high refresh rate with few janky frames; a freeze of the interface while the output
   scrolls is a failure even if `time` is short.
