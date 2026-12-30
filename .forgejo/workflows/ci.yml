@@ -48,7 +48,7 @@ jobs:
         run: tools/ci/install-android-sdk.sh
 
       - name: Check and build
-        run: ./gradlew check assembleDebug
+        run: tools/ci/as-user.sh ./gradlew check assembleDebug
 
       - name: Upload reports
         if: failure()
@@ -62,9 +62,9 @@ jobs:
 
       - name: Release APK and its libraries, for the apk-security job
         run: |
-          ./gradlew assembleRelease
+          tools/ci/as-user.sh ./gradlew assembleRelease
           mkdir -p build/scan
-          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/scan/dependencies.txt
+          tools/ci/as-user.sh ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/scan/dependencies.txt
           cp app/build/outputs/apk/release/app-release*.apk build/scan/app.apk
           # proot and its loader are executables shipped as lib*.so (SPEC section 2): every ABI carries them.
           for abi in arm64-v8a armeabi-v7a x86_64; do

@@ -75,7 +75,7 @@ jobs:
 
       # Unsigned: the signing secrets are not in this job.
       - name: Check and build the release APK
-        run: ./gradlew check assembleRelease
+        run: tools/ci/as-user.sh ./gradlew check assembleRelease
 
       - uses: https://code.forgejo.org/forgejo/upload-artifact@cb8afe72b42edc798abfb8fcb556cf660d894245 # v5
         with:
