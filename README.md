@@ -153,8 +153,8 @@ block apps from using it like that anyway. To get your files out:
 
 To run programs from its own storage the app targets Android 9 (API 28, `targetSdk 28`): from API 29
 Android forbids executing binaries from an app's private storage, and proot needs it. Google Play
-no longer accepts apps that target an API that old, so the app is meant for F-Droid and GitHub
-Releases. `minSdk` is 26.
+no longer accepts apps that target an API that old, so the app is meant for F-Droid and for
+installing its APK. `minSdk` is 26.
 
 ## Building
 
@@ -162,7 +162,7 @@ You need JDK 21, the Android SDK (`compileSdk` 37), the NDK `28.2.13676358` and 
 compiled from source as part of the build, so clone with the submodules:
 
 ```
-git clone --recurse-submodules https://github.com/qtekfun/UltimateTerminal.git
+git clone --recurse-submodules <address of this repository>
 cd UltimateTerminal
 ./gradlew assembleDebug     # debug APK in app/build/outputs/apk/debug/
 ./gradlew check             # everything CI runs: tests, detekt, ktlint, Lint, coverage rules
