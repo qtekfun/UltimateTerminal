@@ -15,6 +15,9 @@ and the project uses [SemVer](https://semver.org/).
 ### Changed
 - Built, signed and published from the project's own server.
 
+### Removed
+- The link to the source code in About.
+
 ## [0.1.11] - 2026-12-29
 
 ### Changed
