@@ -119,7 +119,11 @@ android {
     }
 
     testOptions {
-        unitTests.all { it.useJUnitPlatform() }
+        unitTests.all {
+            it.useJUnitPlatform()
+            // Only so that Java does not warn about sharing classes with a test agent loaded.
+            it.jvmArgs("-Xshare:off")
+        }
         // The emulator library touches a few android.* classes (as its own tests do).
         unitTests.isReturnDefaultValues = true
     }

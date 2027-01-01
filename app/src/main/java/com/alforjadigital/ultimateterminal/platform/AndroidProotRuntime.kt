@@ -13,8 +13,8 @@ import javax.inject.Inject
 /**
  * Finds proot where Android extracted it. Device glue with no logic of its own, so it is checked on
  * a device (see DECISIONS.md, T08b). The binaries are real files in `nativeLibraryDir` because the
- * manifest sets `android:extractNativeLibs="true"` and Gradle packs them uncompressed-legacy
- * (`useLegacyPackaging`); with `targetSdk` 28 the app may execute them from there.
+ * legacy packaging of Gradle (`useLegacyPackaging`, which sets `extractNativeLibs` in the manifest) unpacks them
+ * there; with `targetSdk` 28 the app may execute them from there.
  */
 class AndroidProotRuntime @Inject constructor(
     @param:ApplicationContext private val context: Context
