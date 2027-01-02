@@ -35,6 +35,7 @@ class BackupModesRoundTripTest {
 
     @AfterEach
     fun tearDown() {
+        if (!::new.isInitialized) return
         old.close()
         new.close()
         FileTrees.delete(File(dir, "old").toPath())

@@ -6,6 +6,14 @@ A modern terminal for Android that runs full Linux distributions (Debian, Ubuntu
 tablets and resizes with split screen, rotation and the keyboard. Terminal only: there is no graphical
 environment. Free software ([GPL-3.0-or-later](LICENSE)), no Google services, no tracking.
 
+[![CI](https://github.com/alforjadigital/UltimateTerminal/actions/workflows/ci.yml/badge.svg)](https://github.com/alforjadigital/UltimateTerminal/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/alforjadigital/UltimateTerminal?sort=semver)](https://github.com/alforjadigital/UltimateTerminal/releases/latest)
+
+<p align="center">
+  <a href="https://github.com/alforjadigital/UltimateTerminal/releases/latest"><img src="https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/alforjadigital/UltimateTerminal"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
+</p>
+
 > **Status: release `0.1.11`, early software.** Much of the code is tested only on a computer. It has
 > been tried by hand on **two devices**: a Pixel 8 (Android 17) and a Huawei MRO-W09 tablet (Android 12).
 > The tablet has only been used for the window-resize checks. Read [What is verified](#what-is-verified)
@@ -153,8 +161,8 @@ block apps from using it like that anyway. To get your files out:
 
 To run programs from its own storage the app targets Android 9 (API 28, `targetSdk 28`): from API 29
 Android forbids executing binaries from an app's private storage, and proot needs it. Google Play
-no longer accepts apps that target an API that old, so the app is meant for F-Droid and GitHub
-Releases. `minSdk` is 26.
+no longer accepts apps that target an API that old, so the app is meant for F-Droid and for
+installing its APK. `minSdk` is 26.
 
 ## Building
 
@@ -162,7 +170,7 @@ You need JDK 21, the Android SDK (`compileSdk` 37), the NDK `28.2.13676358` and 
 compiled from source as part of the build, so clone with the submodules:
 
 ```
-git clone --recurse-submodules https://github.com/qtekfun/UltimateTerminal.git
+git clone --recurse-submodules <address of this repository>
 cd UltimateTerminal
 ./gradlew assembleDebug     # debug APK in app/build/outputs/apk/debug/
 ./gradlew check             # everything CI runs: tests, detekt, ktlint, Lint, coverage rules

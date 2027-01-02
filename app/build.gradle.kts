@@ -27,24 +27,19 @@ plugins {
 }
 
 /**
- * The app version lives in one place, `appVersion` in gradle.properties (SemVer, optionally
- * `-rc.N`). The version code is derived from it, so it never depends on dates or the machine:
- * MAJOR.MINOR.PATCH-rc.N -> (MAJOR*10000 + MINOR*100 + PATCH) * 100 + N, and 99 for a final
- * release, which therefore sorts after its release candidates.
+ * The app version lives in one place, `appVersion` in gradle.properties (SemVer). The version code
+ * is derived from it, so it never depends on dates or the machine:
+ * (MAJOR*10000 + MINOR*100 + PATCH) * 100 + 99. The 99 keeps it above the release candidates of old.
  */
 val appVersion = providers.gradleProperty("appVersion").get()
 
 fun versionCodeOf(version: String): Int {
-    val match = Regex("""(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?""").matchEntire(version)
-        ?: error("appVersion must be MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-rc.N: $version")
-    val (major, minor, patch, rc) = match.destructured
-    require(minor.toInt() < 100 && patch.toInt() < 100 && (rc.isEmpty() || rc.toInt() in 1..98))
-    val base = major.toInt() * 10_000 + minor.toInt() * 100 + patch.toInt()
-    return base * 100 + (rc.toIntOrNull() ?: 99)
+    val match = Regex("""(\d+)\.(\d+)\.(\d+)""").matchEntire(version)
+        ?: error("appVersion must be MAJOR.MINOR.PATCH: $version")
+    val (major, minor, patch) = match.destructured.toList().map { it.toInt() }
+    require(minor < 100 && patch < 100)
+    return (major * 10_000 + minor * 100 + patch) * 100 + 99
 }
-
-/** Release signing from the environment (CI secrets); without it the release APK is unsigned. */
-val releaseKeystore: String? = System.getenv("UT_KEYSTORE_FILE")
 
 android {
     namespace = "com.alforjadigital.ultimateterminal"
@@ -78,17 +73,6 @@ android {
         }
     }
 
-    signingConfigs {
-        if (releaseKeystore != null) {
-            create("release") {
-                storeFile = file(releaseKeystore)
-                storePassword = System.getenv("UT_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("UT_KEY_ALIAS")
-                keyPassword = System.getenv("UT_KEY_PASSWORD")
-            }
-        }
-    }
-
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
@@ -112,7 +96,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("release")
+            // Never signed by Gradle: the release workflow signs in a job of its own.
             // The git commit is not part of the APK: a build from a source tarball must match.
             vcsInfo.include = false
             isMinifyEnabled = true
@@ -135,7 +119,11 @@ android {
     }
 
     testOptions {
-        unitTests.all { it.useJUnitPlatform() }
+        unitTests.all {
+            it.useJUnitPlatform()
+            // Only so that Java does not warn about sharing classes with a test agent loaded.
+            it.jvmArgs("-Xshare:off")
+        }
         // The emulator library touches a few android.* classes (as its own tests do).
         unitTests.isReturnDefaultValues = true
     }
@@ -144,7 +132,7 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkReleaseBuilds = true
-        // Dependabot owns version bumps; a new upstream release must not turn CI red.
+        // Renovate owns version bumps; a new upstream release must not turn CI red.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
         // Intentional (SPEC §2): the app is distributed on F-Droid/GitHub, never on Google Play.
         disable += setOf("ExpiredTargetSdkVersion", "OldTargetApi")

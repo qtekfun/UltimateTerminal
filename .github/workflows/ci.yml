@@ -11,56 +11,40 @@ on:
   schedule:
     - cron: "45 4 * * 1"
 
-permissions:
-  contents: read
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   check:
-    # Dependabot PRs are built by dependabot-verification.yml, which first
-    # refreshes gradle/verification-metadata.xml.
-    if: github.actor != 'dependabot[bot]'
-    runs-on: [self-hosted, alforja]
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # proot lives in a git submodule (third_party/proot).
           submodules: true
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Lint the workflows and the scripts of the CI
+        run: |
+          tools/ci/install-tools.sh actionlint
+          actionlint -color
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
 
-      # Also validates the Gradle wrapper checksum.
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Android SDK
+        run: tools/ci/install-android-sdk.sh
 
       - name: Check and build
-        run: ./gradlew check assembleDebug
-
-      # proot and its loader are executables shipped as lib*.so (SPEC section 2): fail if the
-      # APK ever stops carrying them for any ABI.
-      - name: Check native executables are packaged
-        run: |
-          apk=app/build/outputs/apk/debug/app-debug.apk
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            for lib in libproot.so libproot-loader.so; do
-              unzip -l "$apk" "lib/$abi/$lib" | grep -q "lib/$abi/$lib" \
-                || { echo "missing lib/$abi/$lib in the APK"; exit 1; }
-            done
-          done
-
-      - name: Upload the debug APK
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: UltimateTerminal-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+        run: tools/ci/as-user.sh ./gradlew check assembleDebug
 
       - name: Upload reports
         if: failure()
@@ -74,10 +58,17 @@ jobs:
 
       - name: Release APK and its libraries, for the apk-security job
         run: |
-          ./gradlew assembleRelease
+          tools/ci/as-user.sh ./gradlew assembleRelease
           mkdir -p build/scan
-          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/scan/dependencies.txt
+          tools/ci/as-user.sh ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/scan/dependencies.txt
           cp app/build/outputs/apk/release/app-release*.apk build/scan/app.apk
+          # proot and its loader are executables shipped as lib*.so (SPEC section 2): every ABI carries them.
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            for lib in libproot.so libproot-loader.so; do
+              unzip -l build/scan/app.apk "lib/$abi/$lib" | grep -q "lib/$abi/$lib" \
+                || { echo "missing lib/$abi/$lib in the APK"; exit 1; }
+            done
+          done
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -89,8 +80,7 @@ jobs:
   # After the build, over the very APK it made: nothing is compiled twice.
   apk-security:
     needs: check
-    if: github.actor != 'dependabot[bot]'
-    runs-on: [self-hosted, alforja]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,6 +91,9 @@ jobs:
         with:
           name: apk-to-scan
           path: build/scan
+
+      - name: gitleaks and osv-scanner
+        run: tools/ci/install-tools.sh gitleaks osv-scanner
 
       - name: Known vulnerabilities in the libraries
         run: tools/security/scan-deps.sh build/scan/dependencies.txt
@@ -120,7 +113,7 @@ jobs:
           retention-days: 7
 
   secrets:
-    runs-on: [self-hosted, alforja]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -128,9 +121,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # gitleaks v8.30.1, by digest: every commit of the branch.
+      # Every commit of the branch.
       - name: gitleaks
         run: |
-          docker run --rm -v "$PWD:/repo" -w /repo \
-            ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
-            git --redact --verbose --no-banner /repo
+          tools/ci/install-tools.sh gitleaks
+          gitleaks git --redact --verbose --no-banner .

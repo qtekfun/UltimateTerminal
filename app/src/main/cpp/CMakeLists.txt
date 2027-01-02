@@ -28,19 +28,22 @@ else()
     message(FATAL_ERROR "Unsupported ABI ${ANDROID_ABI}")
 endif()
 
+# None of this code is ours: its warnings (-w) are for its authors, and here they would hide those of the app.
+
 # ---- talloc ------------------------------------------------------------------------------------
 add_library(talloc STATIC "${TALLOC_SRC}/talloc.c")
 # replace.h is this project's minimal replacement of Samba's generated one.
 target_include_directories(talloc PUBLIC "${TALLOC_SRC}")
 target_compile_definitions(talloc PRIVATE
     TALLOC_BUILD_VERSION_MAJOR=2 TALLOC_BUILD_VERSION_MINOR=5 TALLOC_BUILD_VERSION_RELEASE=0)
+target_compile_options(talloc PRIVATE -w)
 set_target_properties(talloc PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # ---- loader ------------------------------------------------------------------------------------
 add_executable(proot_loader "${PROOT_SRC}/loader/loader.c" "${PROOT_SRC}/loader/assembly.S")
 target_include_directories(proot_loader PRIVATE "${PROOT_SRC}")
 target_compile_definitions(proot_loader PRIVATE _FILE_OFFSET_BITS=64 _GNU_SOURCE)
-target_compile_options(proot_loader PRIVATE -fPIC -ffreestanding -O2)
+target_compile_options(proot_loader PRIVATE -fPIC -ffreestanding -O2 -w)
 # --no-gc-sections: release builds add --gc-sections, which would drop pokedata_workaround (arm64),
 # a symbol nothing references but that proot locates by offset at runtime.
 target_link_options(proot_loader PRIVATE
@@ -153,7 +156,7 @@ target_compile_definitions(proot PRIVATE
     _FILE_OFFSET_BITS=64 _GNU_SOURCE ARG_MAX=131072
     "PROOT_UNBUNDLE_LOADER=\"/proot-loader-set-PROOT_LOADER\"")
 # Some proot sources rely on <string.h> being pulled in transitively by glibc headers.
-target_compile_options(proot PRIVATE -include string.h -Wall -Wextra -O2 -Wno-unused-parameter -Wno-sign-compare)
+target_compile_options(proot PRIVATE -include string.h -O2 -w)
 target_link_libraries(proot PRIVATE talloc)
 target_link_options(proot PRIVATE "LINKER:-z,noexecstack")
 set_target_properties(proot PROPERTIES OUTPUT_NAME "proot" PREFIX "lib" SUFFIX ".so")
