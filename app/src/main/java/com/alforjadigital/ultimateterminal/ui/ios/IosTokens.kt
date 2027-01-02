@@ -25,7 +25,7 @@ object IosRadius {
     val sheet = 20.dp
 }
 
-/** Sizes of the controls. Anything a finger must hit is at least 48 dp (CLAUDE.md, accessibility). */
+/** Sizes of the controls. Anything a finger must hit is at least 48 dp. */
 object IosSize {
     val minTouch = 48.dp
     val rowMinHeight = 48.dp

@@ -8,7 +8,7 @@ import com.alforjadigital.ultimateterminal.domain.model.FsPath
 
 /**
  * Everything the app does to files in its private storage (root filesystems, backups). It is the
- * only way `ui` and `domain` reach the disk, so they never use `java.io.File` (CLAUDE.md).
+ * only way `ui` and `domain` reach the disk, so they never use `java.io.File`.
  *
  * Every path is relative to the storage root. An operation never follows a symbolic link that
  * lies on the way to its target, because a root filesystem is full of links that point outside it.

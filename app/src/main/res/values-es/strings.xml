@@ -515,6 +515,7 @@
     <string name="settings_about_version">Versión</string>
     <string name="settings_about_license">Licencia</string>
     <string name="settings_about_credits">Créditos y licencias</string>
+    <string name="settings_about_source">Código fuente</string>
     <string name="settings_about_footer">UltimateTerminal es software libre. No recoge datos ni tiene rastreo.</string>
     <string name="settings_credits_error">No se han podido leer los créditos.</string>
     <string name="install_distro_header">Distribución</string>

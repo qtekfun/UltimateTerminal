@@ -3,12 +3,15 @@
 
 package com.alforjadigital.ultimateterminal.ui.settings
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import com.alforjadigital.ultimateterminal.BuildConfig
 import com.alforjadigital.ultimateterminal.R
 import com.alforjadigital.ultimateterminal.domain.settings.NoticeSection
@@ -21,11 +24,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val LICENSE = "GPL-3.0-or-later"
+private const val SOURCE_URL = "https://github.com/alforjadigital/UltimateTerminal"
 private const val NOTICES_ASSET = "THIRD_PARTY_NOTICES.md"
 
-/** The version, the license and the credits. */
+/** The version, the license, the credits and where the source is. */
 @Composable
 internal fun AboutPage(nav: PageNav) {
+    val context = LocalContext.current
     val footer = stringResource(R.string.settings_about_footer)
     SettingsPage(stringResource(R.string.settings_section_about), nav.backLabel, nav.back) {
         section(footer = footer) {
@@ -37,8 +42,17 @@ internal fun AboutPage(nav: PageNav) {
                 title = stringResource(R.string.settings_about_license),
                 accessory = IosAccessory.Value(LICENSE)
             )
-            Link(R.string.settings_about_credits, last = true) { nav.open(SettingsPage.NOTICES) }
+            Link(R.string.settings_about_credits) { nav.open(SettingsPage.NOTICES) }
+            Link(R.string.settings_about_source, last = true) { openSource(context) }
         }
+    }
+}
+
+private fun openSource(context: Context) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, SOURCE_URL.toUri()))
+    } catch (_: ActivityNotFoundException) {
+        // No browser installed: there is nowhere to open it.
     }
 }
 

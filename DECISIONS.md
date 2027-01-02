@@ -214,7 +214,7 @@ in the APK with the ELF type and the expected entry points, `./gradlew check` an
 - **Decision:** in `:terminal-emulator` Lint does not treat warnings as errors (`warningsAsErrors=false`,
   `abortOnError=false`, `checkReleaseBuilds=false`). In `:app` it stays strict.
 - **Reason:** it is third-party code that is deliberately not modified; its Lint findings are not
-  ours. It is an exception to the `CLAUDE.md` rule "do not relax Lint", limited to that module.
+  ours. It is an exception to the project rule "do not relax Lint", limited to that module.
 - **Alternatives:** patching the upstream sources (it would break "unmodified" and easy updating).
 
 ### D-T03-8 · 2026-10-04 · Prototype: Android shell and logic in `domain/terminal`
@@ -335,7 +335,7 @@ Not validated:
 - **Reason:** a rootfs is full of absolute links (`/var/run -> /run`); following them would allow
   deleting or reading outside the root. It is the most important security property of this layer and it has
   specific tests.
-- **Alternatives:** a plain `Files.copy` without a temporary folder (it leaves distros half done, against CLAUDE.md's
+- **Alternatives:** a plain `Files.copy` without a temporary folder (it leaves distros half done, against the project's
   rule).
 - **Impact:** T07 (duplicate/delete) and T15 (restore) must use only this interface.
 
@@ -481,7 +481,7 @@ Still to do:
 - **Decision:** `Sessions` (an immutable snapshot) and `SessionController` (with `SessionFactory`,
   `SessionHandle` and `ServiceControl` as interfaces) decide which sessions exist, which one is active
   and when the service must run. They use no Android types.
-- **Reason:** CLAUDE.md asks for business logic in `domain`, and this way the rules of SPEC RF-07
+- **Reason:** the project asks for business logic in `domain`, and this way the rules of SPEC RF-07
   ("the service lives while a shell runs and only then") are tested on the host.
 - **Rules:** the service runs if there is at least one *running* shell; an ended session stays
   listed, so its output can be read or it can be restarted, but it does not keep the service. When closing the
@@ -564,7 +564,7 @@ Still to do:
   copies the text of the active host. `TerminalViewModel` exposes it as `selection` and the screen calls
   `viewModel.selection.start/extend/clear/copy`.
 - **Reason:** detekt (`TooManyFunctions`, 11/11) failed in `TerminalViewModel` when the session lifecycle was added.
-  The rule was not relaxed (CLAUDE.md): the logic was moved to a collaborator, the pattern that zoom and the
+  The rule was not relaxed: the logic was moved to a collaborator, the pattern that zoom and the
   shortcuts already used.
 - **Impact:** an internal API change with no visible effect. Not validated on a device, like the rest.
 
@@ -1603,7 +1603,7 @@ There are only host tests. Still to check on a phone and on the tablet:
 ### D-T15-2 · 2026-10-04 · Deviation from the SPEC: gzip instead of zstd
 
 - **Decision:** distros are compressed with **gzip** (`java.util.zip`), not with zstd as the SPEC asks (`.tar.zst`).
-- **Reason:** zstd in Java needs a library. `zstd-jni` packages precompiled `.so` files (forbidden by CLAUDE.md for F-Droid). `aircompressor` is Apache-2.0 and pure Java, but its v3 relies on recent JDK APIs and on `Unsafe`, and I cannot validate it on Android without a device. gzip adds no dependencies and is already what the installer knows how to read.
+- **Reason:** zstd in Java needs a library. `zstd-jni` packages precompiled `.so` files (forbidden for F-Droid). `aircompressor` is Apache-2.0 and pure Java, but its v3 relies on recent JDK APIs and on `Unsafe`, and I cannot validate it on Android without a device. gzip adds no dependencies and is already what the installer knows how to read.
 - **Impact:** files somewhat larger than with zstd. If a library is validated later, only the name and the compressor of the distro parts change: `format` goes up to 2.
 
 ### D-T15-3 · 2026-10-04 · Encryption: AES-256-GCM in chunks with a PBKDF2 key
@@ -1826,7 +1826,7 @@ is claimed about what is verified on a device comes from what the orchestrator n
   `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `WAKE_LOCK`, `READ/WRITE_EXTERNAL_STORAGE`) and the ones it does **not** ask for; the
   backups' password (it is not stored, it is not recoverable); and why `targetSdk 28` and not Google Play.
 - **Nuance that was meant to be avoided:** "does not write content to logs" was worded as "by design", because it is a rule
-  of the code (`CLAUDE.md`) and not something this work has audited.
+  of the code and not something this work has audited.
 - **The storage permission** is described as it is: always declared, requested only when turning on `~/storage`,
   and with the caveat that on Android 13 or later it may be granted for media only (D-T13-3, unverified).
 - **It must be reviewed when it changes:** the manifest (any new permission), T16 (DNS will become a setting),
@@ -2762,7 +2762,7 @@ Text only, without touching code or devices. Everything that claims to be verifi
 - **Cause:** the extractor keeps the archive's modes (D-T07-4) and the files belong to the app. A distro like Fedora carries files that only root reads (`/etc/shadow`, `shadow-`, `gshadow`, `gshadow-` in mode 000, `usr/bin/sudo` and `sudoreplay` execute-only). On a real Linux the kernel lets root read; under proot the guest is root but the **host** (the app) is not, and `Files.newInputStream` fails. D-T15-7's hypothesis ("if it appears in real distros, it will have to be changed") was confirmed: the exporter walked the tree and opened those files as they were.
 - **Fix (`OwnerAccess`, `TreeWalker`):** the app is the owner, so before reading it adds the owner's read bit (`u+r`; on a directory, `u+rx`) with a per-path `chmod` (`File.setReadable(true, true)`: it does not open the file, and `Files.setPosixFilePermissions` does open it and fails with a 000 file) and **leaves it as it was** when finished. The tar header carries the original mode, read before touching anything (`unix:mode`, falling back to the nine bits). A symbolic link is never touched or followed (`NOFOLLOW_LINKS`, and `addOwner` rejects a link); absolute or broken links are stored as links. Hard links are archived as independent files (D-T15-7): content and mode are identical, the link is not.
 - `Files.walkFileTree` opens the directory **before** notifying the visitor, too late to fix its mode; that is why there is a walker of our own (`TreeWalker`) that opens the directory, lists it **sorted by name** (the tar is the same every time) and restores it. It is used by export, duplication (`FileTrees.copy`, which also keeps the copy's 000 mode and sets the time before the mode), deletion (opens `rwx`) and size (`FileTrees.size`, which also skips what cannot be listed: it is an estimate).
-- A file that cannot be read even so (it disappeared, an I/O error) **makes the export fail atomically** with `BackupError.UnreadableFile(path, denied)`: the path is relative to the distro, the message is localized (en/es) and not alarmist, nothing is written and the working directory is deleted (CLAUDE.md's transactional rules). Failing was preferred to skipping silently: an incomplete backup that looks good is worse.
+- A file that cannot be read even so (it disappeared, an I/O error) **makes the export fail atomically** with `BackupError.UnreadableFile(path, denied)`: the path is relative to the distro, the message is localized (en/es) and not alarmist, nothing is written and the working directory is deleted (the project's transactional rules). Failing was preferred to skipping silently: an incomplete backup that looks good is worse.
 
 ### D-BAK-3 · 2026-10-05 · What is done when installing/restoring with the modes (with the code's evidence)
 - Chosen: **the disk keeps the archive's mode** (a 000 file stays 000) and the host-side readers go through `OwnerAccess`. Evidence: proot does not read file modes from a side archive or from xattr, only from the disk; the kernel decides with the real mode, so changing the mode on disk would change what `ls -l` sees in the guest and would break the exact copy of modes that is asked for. Directories already carried the owner's `rwx` added (D-T07-4: it is needed to move and delete them), so **in the backup a directory comes out with that `u+rwx`** (e.g. 000 -> 700); it is the only known mode difference.

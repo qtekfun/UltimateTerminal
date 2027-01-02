@@ -6,7 +6,7 @@ Ubuntu, Alpine Linux or any other project named here. All names and trademarks b
 respective owners and are used only to say what is compatible or what is used.
 
 This file must be updated in the same change that adds, upgrades or removes any third-party code,
-library, font or asset (see `CLAUDE.md`). Original copyright notices and license texts of
+library, font or asset. Original copyright notices and license texts of
 third-party code are kept untouched.
 
 ## Used now
