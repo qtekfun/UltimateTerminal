@@ -132,7 +132,7 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkReleaseBuilds = true
-        // Renovate owns version bumps; a new upstream release must not turn CI red.
+        // Dependabot owns version bumps; a new upstream release must not turn CI red.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
         // Intentional (SPEC §2): the app is distributed on F-Droid/GitHub, never on Google Play.
         disable += setOf("ExpiredTargetSdkVersion", "OldTargetApi")
