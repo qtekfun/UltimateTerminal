@@ -312,11 +312,12 @@ tasks.named("check") {
 licensee {
     allow("Apache-2.0")
     // org.tukaani:xz, the xz decompressor for the Fedora root filesystem (T24).
-    allow("0BSD")
+    // It declares 0BSD by this address, not by its SPDX name.
+    allowUrl("https://tukaani.org/xz/xz-java-0bsd.txt")
 }
 
 // Google Play Services, Firebase and Crashlytics are banned outright (F-Droid
-// rules in CLAUDE.md), regardless of what license they declare.
+// rules), regardless of what license they declare.
 val checkForbiddenDependencies = tasks.register("checkForbiddenDependencies") {
     group = "verification"
     description =
