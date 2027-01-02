@@ -10,6 +10,10 @@ and the project uses [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A link to the source code, in Settings. The code is public again.
+
 ## [0.1.12] - 2026-12-30
 
 ### Changed
