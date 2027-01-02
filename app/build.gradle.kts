@@ -211,7 +211,7 @@ ktlint {
     version.set(libs.versions.ktlint)
 }
 
-// Coverage policy (CLAUDE.md): >= 85% over domain/data, 100% on rootfs verification and the
+// Coverage policy: >= 85% over domain/data, 100% on rootfs verification and the
 // backup format. Generated code and pure Compose UI are excluded. The critical packages are
 // created by T06 and T15; until they exist the "critical" rule has nothing to measure and is
 // not enforced.
@@ -225,7 +225,7 @@ val criticalPackages = listOf(
 )
 
 /**
- * Generated code and pure Compose UI, excluded from coverage (CLAUDE.md). Applied to each report
+ * Generated code and pure Compose UI, excluded from coverage. Applied to each report
  * variant: variant filters replace the global ones instead of adding to them.
  */
 fun KoverReportFilter.generatedAndUiCode() {
@@ -316,7 +316,7 @@ licensee {
 }
 
 // Google Play Services, Firebase and Crashlytics are banned outright (F-Droid
-// rules in CLAUDE.md), regardless of what license they declare.
+// rules), regardless of what license they declare.
 val checkForbiddenDependencies = tasks.register("checkForbiddenDependencies") {
     group = "verification"
     description =
